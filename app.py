@@ -18,11 +18,17 @@ import numpy as np
 st.set_page_config(page_title="InsightForge AI | Professional Analytics Studio", page_icon="💠", layout="wide", initial_sidebar_state="expanded")
 
 # Visual layer: native Streamlit controls retain their normal behavior.
-st.markdown("""
+def render_html(markup):
+    if hasattr(st, "html"):
+        st.html(markup)
+    else:
+        st.markdown(markup, unsafe_allow_html=True)
+
+render_html("""
 <style>
 .stApp {background:linear-gradient(145deg,#F0F4FF 0%,#F8FAFC 55%,#EAFBF8 100%);color:#152341;}
-[data-testid="stHeader"] {background:#F0F4FFed;}
-.block-container {max-width:1440px;padding-top:2.4rem;padding-bottom:3rem;}
+[data-testid="stHeader"] {background:transparent!important;}
+.block-container {max-width:1440px;padding-top:5.5rem!important;padding-bottom:3rem;}
 .dw-hero {position:relative;overflow:hidden;padding:2rem 2.3rem;border-radius:24px;background:linear-gradient(112deg,#182754 0%,#4338CA 48%,#087E8B 100%);color:white;box-shadow:0 16px 36px #233B7028;margin-bottom:1.25rem;}
 .dw-hero:after {content:"";position:absolute;right:-35px;top:-95px;width:310px;height:310px;border:48px solid #FFFFFF12;border-radius:50%;pointer-events:none;}
 .dw-kicker {font-size:.76rem;font-weight:800;letter-spacing:.15em;color:#A7F3D0;text-transform:uppercase;}
@@ -81,14 +87,46 @@ st.markdown("""
 [data-testid="stSidebar"] .st-key-dw_nav_5 button {border-left:4px solid #FBBF24!important;}
 [data-testid="stSidebar"] .st-key-dw_nav_6 button {border-left:4px solid #F9A8D4!important;}
 [data-testid="stSidebar"] .st-key-dw_nav_7 button {border-left:4px solid #A5B4FC!important;}
+
+/* Explicit contrast on the light main workspace; retain the dark sidebar. */
+[data-testid="stMain"], [data-testid="stAppViewContainer"] .main {color:#17243B;}
+.block-container [data-testid="stWidgetLabel"] p,
+.block-container [data-testid="stRadio"] label p,
+.block-container [data-testid="stCheckbox"] label p,
+.block-container [data-testid="stToggle"] label p,
+.block-container [data-testid="stCaptionContainer"] p {color:#334155!important;}
+.block-container [data-testid="stTextInput"] input,
+.block-container [data-testid="stNumberInput"] input,
+.block-container [data-testid="stTextArea"] textarea {color:#17243B!important;background:#FFFFFF!important;}
+.block-container [data-testid="stTextInput"] input::placeholder,
+.block-container [data-testid="stTextArea"] textarea::placeholder {color:#64748B!important;}
+.block-container [data-baseweb="select"] > div {background:#FFFFFF!important;color:#17243B!important;}
+.block-container [data-baseweb="select"] input {color:#17243B!important;}
+.block-container [data-testid="stExpander"] summary {color:#17243B!important;}
+.block-container [data-testid="stButton"] button:not([kind="primary"]):not([data-testid="stBaseButton-primary"]) {background:#FFFFFF!important;color:#17243B!important;border:1px solid #94A3B8!important;}
+.block-container [data-testid="stButton"] button:not([kind="primary"]):not([data-testid="stBaseButton-primary"]) p {color:#17243B!important;}
+.block-container [data-testid="stButton"] button[data-testid="stBaseButton-primary"] {background:#4338CA!important;color:#FFFFFF!important;}
+.block-container [data-testid="stButton"] button[data-testid="stBaseButton-primary"] p {color:#FFFFFF!important;}
+.dw-hero {background:linear-gradient(112deg,#14234E 0%,#3730A3 48%,#075B70 100%)!important;isolation:isolate;}
+.dw-hero > * {position:relative;z-index:1;}
+.dw-hero h1 {color:#FFFFFF!important;}
+.dw-hero p {color:#F1F5FF!important;}
+.dw-hero .dw-kicker {color:#A7F3D0!important;}
+.dw-hero .dw-chip {color:#FFFFFF!important;}
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] p {color:#17243B!important;}
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button p,
+[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button span {color:#FFFFFF!important;}
 </style>
+""")
+
+render_html("""
 <div class="dw-hero">
  <div class="dw-kicker">INTELLIGENT ANALYTICS &nbsp; / &nbsp; PROFESSIONAL STUDIO</div>
  <h1>InsightForge AI</h1>
  <p>From raw data to confident decisions. Explore, prepare, visualize and model your data in one intelligent workspace.</p>
  <span class="dw-chip">8 connected modules</span><span class="dw-chip">Statistical intelligence</span><span class="dw-chip">Predictive analytics</span><span class="dw-chip">AI-assisted insights</span>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 PAGES = ["Upload dataset", "Explore & profile", "Clean data", "Statistical tests", "Visualizations", "Machine learning", "AI analyst", "Export report"]
 ICONS = ["📁", "📊", "🧹", "📐", "📈", "🤖", "✨", "📄"]
@@ -1087,4 +1125,4 @@ st.markdown("---")
 footer_back, footer_next = st.columns(2)
 footer_back.button("← Previous module", key="if_footer_back", disabled=page == 0, on_click=navigate, args=(max(0,page-1),), use_container_width=True)
 footer_next.button("Next module →", key="if_footer_next", type="primary", disabled=page == 7, on_click=navigate, args=(min(7,page+1),), use_container_width=True)
-st.caption("InsightForge AI • Intelligent Analytics Studio | Version 12")
+st.caption("InsightForge AI • Intelligent Analytics Studio | Version 12.1")
